@@ -21,3 +21,7 @@
 - [Translation APIs](Translation-APIs)
 - [Tag Lists](Tag-Lists)
 - [Credits](Credits)
+
+**Legacy (pre-merge)**
+- [Prompt All-in-One history](Legacy-Prompt-All-in-One)
+- [TagComplete history](Legacy-TagComplete)

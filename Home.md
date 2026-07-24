@@ -33,6 +33,13 @@ This wiki holds the **detailed** version of each feature — the README stays fo
 - [Tag Lists](Tag-Lists)
 - [Credits](Credits)
 
+## Legacy (pre-merge)
+
+Prompt Studio Neo merges two previously separate extensions. Their standalone histories, before the v0.1 merge, are archived here for reference:
+
+- [Prompt All-in-One history](Legacy-Prompt-All-in-One)
+- [TagComplete history](Legacy-TagComplete)
+
 ---
 
 Repo: [sd-webui-prompt-studio-neo](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo) · Issues: [Report Bug](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/issues) · [Discussions](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/discussions)
