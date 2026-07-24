@@ -3,6 +3,7 @@
 **Release**
 - [Changelog](Changelog)
 - [Roadmap](Roadmap)
+- [Demo](Demo)
 
 **Features**
 - [Prompt Editing](Feature-Prompt-Editing)

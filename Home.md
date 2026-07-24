@@ -11,6 +11,7 @@ This wiki holds the **detailed** version of each feature — the README stays fo
 
 - [Installation](Installation) — how to install and what replaces what
 - [Changelog](Changelog) · [Roadmap](Roadmap) — what shipped, what's next
+- [Demo](Demo) — GIFs of the editor in action
 
 ## Features
 
