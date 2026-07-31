@@ -13,12 +13,22 @@ For each token in the prompt, in priority order:
 1. **`<lora:…>` / `<lyco:…>` / `<hypernet:…>`** → TAC's own `--lora-color` CSS variable
 2. **`<embedding:…>`** or a bare word matching a known embedding name → TAC's `--embedding-v1-color`
 3. **`__wildcard__`** → a dedicated color pair, user-configurable (`psn_colorizer_wildcard_color`)
-4. **A leading `@`** (only if the "Anima artist marker" setting is on) → the artist color from TAC's Danbooru colormap
+4. **A leading `@`** (only if the "Anima artist marker" setting is on) → the tag's own category color, looked up in the loaded tag list ([details](#the-leading--rule))
 5. **A plain tag matching a PAIO `group_tags` group** → that group's own color, fetched read-only from the backend
 6. **A plain tag matching a known Danbooru type** (from TAC's already-loaded tag list) → TAC's own colormap color for that type
 7. No match → left uncolored (rendered in the textarea's normal text color)
 
 Nothing is colored twice — the first rule that matches wins, so a LoRA name that also happens to be a PAIO-grouped tag still gets the LoRA color, not the group color.
+
+### The leading `@` rule
+
+Anima checkpoints write artists as `@artist_name`, but a `@` is a convention, not proof — so the token is colored by the category it actually has in the loaded tag list, not by assuming Artist:
+
+1. The **full token** is looked up first, because a few real tags carry the `@` in the name itself — `@_@` is a general tag (35k posts), `@shun` and `@est@` are artists
+2. Then the name **without the prefix**, which is the normal `@artist` case
+3. A name in no loaded list is **left uncolored**
+
+So the artist color means "this is an artist in your tag list". `@_@` renders as the general tag it is, `@hatsune_miku` as a character, and a typo or an artist missing from your CSV gets no color rather than a misleading red. Set **Anima artist marker** to Off to skip the rule entirely and treat `@word` as an ordinary token.
 
 ### Where the colors come from
 
@@ -35,7 +45,7 @@ There's no reliable "is this Forge in dark mode" flag, so the colorizer reads th
 | Option | Default | Effect |
 |---|---|---|
 | `psn_colorizer_enabled` | Off | Master switch. Requires a UI reload after toggling. |
-| `psn_colorizer_anima_at` | Always | Treat a leading `@` as an artist marker (Anima convention). Set to Off to disable. |
+| `psn_colorizer_anima_at` | Always | Resolve a leading `@` as Anima's artist marker, coloring the tag by its real category ([how](#the-leading--rule)). Set to Off to disable. |
 | `psn_colorizer_wildcard_color` | `["#e6b422", "#8a6300"]` | `[darkThemeColor, lightThemeColor]` JSON pair for `__wildcard__` tokens. |
 
 ## Coverage

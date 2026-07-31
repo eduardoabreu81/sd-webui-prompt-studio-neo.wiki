@@ -17,6 +17,7 @@
 - Removed repeated per-request LoRA directory scans from metadata, trigger-word, hash, and thumbnail endpoints
 - Matched LoRA insertion to Forge Neo's configured Filename/Alias behavior
 - Added `@` [artist completion](Feature-Tag-Autocompletion#artist-completion-via-) and optional Anima-aware artist prefixing
+- Fixed the [Live Tag Colorizer](Feature-Live-Tag-Colorizer#the-leading--rule) painting every `@word` with the Artist color; `@` tags are now colored by their real category, so `@_@` reads as the general tag it is and an unknown name stays uncolored
 - Fixed the typed `@` being dropped when inserting an Artist tag — `@ebi` + `ebifurya` produced `ebifurya` unless "Always add `@`" was on or the checkpoint was Anima, so enabling only the `@` trigger gave working search with a broken insertion
 - Replaced the two duplicate CivitAI API key fields with the single masked one; a key left by a pre-merge TagComplete install is still read from `config.json` so upgrades don't lose it
 - Ported nested Dynamic Prompts YAML support and Forge Neo sibling-import fallbacks from TAC upstream
