@@ -22,5 +22,6 @@
 - Replaced the two duplicate CivitAI API key fields with the single masked one; a key left by a pre-merge TagComplete install is still read from `config.json` so upgrades don't lose it
 - Ported nested Dynamic Prompts YAML support and Forge Neo sibling-import fallbacks from TAC upstream
 - Reduced checkpoint polling to a lightweight path check; metadata is resolved only when the selected model changes
+- Removed the misleading "Old webui version or unrecognized model shape" warning printed on every load of a model without embedding support (Anima, Chroma, Qwen, Lumina, Wan…); embeddings are listed from the folder silently, and the SDXL refiner's embeddings and `.safetensors` files are now found
 
 Full pre-merge histories (now legacy): [Prompt All-in-One module](Legacy-Prompt-All-in-One) · [Tag Autocomplete module](Legacy-TagComplete).
