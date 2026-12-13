@@ -2,6 +2,12 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.3.5 - reForge Support
+
+- **Runs on reForge (Gradio 6)** - the tag panels show up under the prompts again, in txt2img and img2img (opened later); before, they ended up at the bottom of the page
+- **Faster start on reForge and A1111** - the extension no longer makes the WebUI load a checkpoint while the extensions are being loaded
+- **Colorizer settings on Gradio 6** - the wildcard color field no longer has its note squeezed beside the editor
+
 ## v0.3.4 - Forge Neo's New Presets
 
 - **LoRA filter and Anima prefix follow the UI preset again** - on a Forge Neo with the [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680), the preset list shows names such as *Z-Image-Turbo* instead of *zit*, which turned the autocomplete's architecture filter off and the Anima artist prefix to its fallback; both now read the preset's model, presets of your own from the **Preset Editor** included
