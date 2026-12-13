@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.3.6 - Autocomplete In img2img On reForge
+
+- **Autocomplete in img2img on reForge (Gradio 6)** - tag suggestions now also show up in img2img's prompts, which reForge only builds when the tab is first opened; Forge Neo is unchanged
+
 ## v0.3.5 - reForge Support
 
 - **Runs on reForge (Gradio 6)** - the tag panels show up under the prompts again, in txt2img and img2img (opened later); before, they ended up at the bottom of the page
