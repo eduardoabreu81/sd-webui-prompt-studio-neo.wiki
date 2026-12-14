@@ -76,7 +76,7 @@ Fork of [a1111-sd-webui-tagcomplete](https://github.com/DominikDoom/a1111-sd-web
 
 ---
 
-## 🗺️ Roadmap *(as of the pre-merge fork — superseded by [Roadmap](Roadmap))*
+## 🗺️ Version history *(of the pre-merge fork)*
 
 ### v0.1.2 — Bug fix batch ✅
 - Embedding manual refresh fixed (Forge Neo removed `force_reload` kwarg) ✅
@@ -110,7 +110,6 @@ Fork of [a1111-sd-webui-tagcomplete](https://github.com/DominikDoom/a1111-sd-web
 - Apostrophe crash and highlight fixes ✅
 - Mobile typing no longer lags or stutters ✅
 
-*(Everything planned beyond this point was carried into the unified Prompt Studio Neo roadmap — see [Roadmap](Roadmap).)*
 
 ---
 

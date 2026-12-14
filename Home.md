@@ -10,7 +10,7 @@ This wiki holds the **detailed** version of each feature — the README stays fo
 ## Start here
 
 - [Installation](Installation) — how to install and what replaces what
-- [Changelog](Changelog) · [Roadmap](Roadmap) — what shipped, what's next
+- [Changelog](Changelog) — what shipped
 - [Demo](Demo) — GIFs of the editor in action
 
 ## Features

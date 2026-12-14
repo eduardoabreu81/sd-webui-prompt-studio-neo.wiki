@@ -2,7 +2,6 @@
 
 **Release**
 - [Changelog](Changelog)
-- [Roadmap](Roadmap)
 - [Demo](Demo)
 
 **Features**

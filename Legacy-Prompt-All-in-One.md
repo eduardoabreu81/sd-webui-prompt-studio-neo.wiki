@@ -108,7 +108,7 @@
 
 ---
 
-## 🗺️ Roadmap *(as of the pre-merge fork — superseded by [Roadmap](Roadmap))*
+## 🗺️ Version history *(of the pre-merge fork)*
 
 ### v0.3.3 — Drag Fix *(complete)*
 - Fixed selection-box interference during Sortable drag ✅
@@ -145,7 +145,6 @@
 - Prompt Format toggle for BREAK / AND visual separator ✅
 - BREAK / AND drag and quick delete behavior preserved in separator mode ✅
 
-*(Everything planned beyond this point was carried into the unified Prompt Studio Neo roadmap — see [Roadmap](Roadmap).)*
 
 ---
 
