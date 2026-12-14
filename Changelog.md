@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.3.7 - Colorizer Stays In Line
+
+- **The colored prompt no longer drifts away from what you type** - with Windows display scaling (125% and similar), some prompts wrapped a word on a different line in the colored layer than in the real text box. From there on, lines looked like they had extra spaces at the end and edits in the middle of the prompt showed up away from the cursor. The colorizer now measures the text box exactly, so both layers wrap the same way.
+
 ## v0.3.6 - Autocomplete In img2img On reForge
 
 - **Autocomplete in img2img on reForge (Gradio 6)** - tag suggestions now also show up in img2img's prompts, which reForge only builds when the tab is first opened; Forge Neo is unchanged
