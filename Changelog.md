@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.4.1 - LoRA Popup Stays Clear of the Tag
+
+- **The LoRA info popup no longer covers the tag** - with a LoRA that has many trigger words, the popup could open right on top of its tag or of the toolbar above it (weight, brackets, delete), so the tag could not be edited or deleted. It now keeps clear of both: it opens below the tag, or above when it only fits there, and when it fits on neither side it takes the larger one and the trigger words scroll inside the popup
+
 ## v0.4.0 - Video Previews and LoRA Manager Metadata
 
 - **Video previews on the cards** - LoRAs with an `.mp4` or `.webm` preview (Forge Neo accepts them) now show a still frame from the middle of the video on the Extra Networks cards of the tag panel, and the info popup plays the video. Before, these cards fell back to the Civitai image or the placeholder. Thanks to [@jobobby04](https://github.com/jobobby04), whose frame extraction for Prompt All-in-One Neo this is based on
