@@ -2,6 +2,11 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.4.0 - Video Previews and LoRA Manager Metadata
+
+- **Video previews on the cards** - LoRAs with an `.mp4` or `.webm` preview (Forge Neo accepts them) now show a still frame from the middle of the video on the Extra Networks cards of the tag panel, and the info popup plays the video. Before, these cards fell back to the Civitai image or the placeholder. Thanks to [@jobobby04](https://github.com/jobobby04), whose frame extraction for Prompt All-in-One Neo this is based on
+- **ComfyUI LoRA Manager metadata** - Prompt Studio reads the `.metadata.json` files that [ComfyUI LoRA Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) saves next to your models, without changing them. The info popup shows the model name and description you set there, and its base model and trigger words also reach trigger word insertion and the quality presets. Civitai Browser Neo metadata still comes first, and `.civitai.info` fills what is missing. Requested by [@jobobby04](https://github.com/jobobby04) in [Prompt All-in-One Neo #14](https://github.com/eduardoabreu81/sd-webui-prompt-all-in-one-neo/issues/14)
+
 ## v0.3.9 - LoRA Info Popup Fix
 
 - **The LoRA info popup opens next to the LoRA** - when the page was scrolled, the popup you get by hovering a LoRA tag or card showed up out of place. It now opens right under the LoRA, or above it when there is no room below, and stays inside the window
