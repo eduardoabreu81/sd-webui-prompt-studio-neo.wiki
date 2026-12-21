@@ -2,6 +2,14 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.3.9 - LoRA Info Popup Fix
+
+- **The LoRA info popup opens next to the LoRA** - when the page was scrolled, the popup you get by hovering a LoRA tag or card showed up out of place. It now opens right under the LoRA, or above it when there is no room below, and stays inside the window
+- **Steady preview** - the preview in the popup has a fixed size, so a wide preview no longer stretches the popup and the popup no longer jumps when the image finishes loading
+- **Trigger words easier to click** - the popup stays open while the mouse moves from the LoRA into it
+- **LoRA card thumbnails fill the card** - in the Extra Networks tab of the tag panel
+- Based on a fix in the fork by [@tenfour2525104](https://github.com/tenfour2525104), thanks!
+
 ## v0.3.8 - LoRAs From Every LoRA Folder
 
 - **LoRAs from other folders keep their subfolder** - LoRAs in the folders of `--lora-dirs`, and the ones Forge Neo shares with ComfyUI or A1111 through `--forge-ref-comfy-home`, `--forge-ref-comfy-yaml` or `--forge-ref-a1111-home`, showed up in the autocomplete with the file name only, without the subfolder they are in. They now keep their path inside their own LoRA folder, as the ones in `models/Lora` do.
