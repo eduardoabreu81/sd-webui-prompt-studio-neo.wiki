@@ -14,7 +14,7 @@ Every comma-separated segment of the prompt renders as an individual styled chip
 
 - Increase/decrease a tag's weight with `(` `)` brackets directly, with a configurable step size
 - **NovelAI symbol mode** switches the weight notation between `()` (A1111-style) and `{}` (NovelAI-style)
-- ⭐ **Consistent weight format** — integer weights always display with one decimal place (`1.0`, not `1`), so chips never jump in width as you adjust weight
+- ⭐ **Numbers stay as you typed them** - prompt scheduling such as `[cat:dog:5]` is never rewritten; a number only changes when you change it in the panel
 
 ## BREAK / AND ⭐
 
