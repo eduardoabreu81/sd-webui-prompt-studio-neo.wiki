@@ -2,6 +2,14 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/releases).
 
+## v0.5.0 - Live Tag Colorizer: Syntax and Weights
+
+- **The syntax is colored too** - weights, prompt editing, `BREAK` / `AND`, LoRAs, wildcards, variants and comments, each in its own color, and an unmatched bracket is underlined
+- **Weights you can see** - the text is shaded by its final weight: warm above 1, cool below 1
+- **Hires. fix prompts** - the colorizer now covers these boxes as well
+- **The hint of an empty prompt box is back** - it disappeared while the colorizer was on
+- **Right colors for your theme** - dark and light colors were swapped when the WebUI theme differed from the system theme
+
 ## v0.4.2 - Numbers Stay as You Typed Them
 
 - **Prompt scheduling keeps your numbers** - `[cat:dog:5]` no longer turns into `[cat:dog:5.0]`. The WebUI reads `5` as step 5 but `5.0` as 500% of the steps, so the swap never happened. A number in a tag now only changes when you change it in the panel ([#2](https://github.com/eduardoabreu81/sd-webui-prompt-studio-neo/issues/2), thanks to [@blazah99](https://github.com/blazah99))
