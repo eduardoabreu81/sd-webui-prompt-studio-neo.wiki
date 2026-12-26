@@ -1,64 +1,82 @@
-# Live Tag Colorizer *(Stage 1)*
+# Live Tag Colorizer
 
-A read-only overlay that colorizes the text inside the native Forge Neo prompt/negative-prompt textareas by tag type, live as you type. It never writes to the textarea and never dispatches synthetic `input`/`change` events — it just draws colored text behind a transparent one, so copy/paste, undo, and every other native Gradio behavior keep working exactly as before.
+Colors the native prompt boxes as you type: tags by category, LoRAs, embeddings, wildcards, weights, prompt editing, variants and comments. A read-only layer sits behind each box and draws the colored text; the layer never writes to the box, so typing, undo, copy and paste and autocomplete stay as they were.
 
-**Status:** off by default. Enable **Live Tag Colorizer** in **Settings → Prompt Studio Neo**, then restart or reload the UI.
+**Status:** off by default. Turn on **Live Tag Colorizer** in **Settings → Prompt Studio Neo**.
 
-**Files:** `scripts/prompt_colorizer.py` (settings + PAIO color endpoint) · `javascript/promptColorizer.js` (tokenizer, overlay, rendering).
+**Files:** `scripts/prompt_colorizer.py` (settings and tag group colors) · `javascript/phnParser.js` (reads the prompt) · `javascript/promptHighlight.js` (draws the colors). The two JavaScript files are the ones of [Prompt Highlight](https://github.com/eduardoabreu81/sd-prompt-highlight), the extension that has only the colors.
 
-## How coloring is decided
+## What gets colored
 
-For each token in the prompt, in priority order:
+| In the prompt | Example |
+|---|---|
+| Weight | `(golden hour light:1.3)`, `(soft rim light)`, `[blurry crowd]` |
+| Prompt editing and alternation | `[oak forest:snowy peaks:0.5]`, `[red\|blue]` |
+| Keywords | `BREAK`, `AND` |
+| Extra networks | `<lora:watercolor_style:0.8>`, with the name and the number in their own colors |
+| Wildcards | `__hair_style__` |
+| Variants | `{2$$silk\|velvet\|0.5::linen}` |
+| Comments | `# text`, `// text`, `/* text */` |
+| Unmatched bracket | `((glowing lanterns:1.8), paper boats` |
 
-1. **`<lora:…>` / `<lyco:…>` / `<hypernet:…>`** → TAC's own `--lora-color` CSS variable
-2. **`<embedding:…>`** or a bare word matching a known embedding name → TAC's `--embedding-v1-color`
-3. **`__wildcard__`** → a dedicated color pair, user-configurable (`psn_colorizer_wildcard_color`)
-4. **A leading `@`** (only if the "Anima artist marker" setting is on) → the tag's own category color, looked up in the loaded tag list ([details](#the-leading--rule))
-5. **A plain tag matching a PAIO `group_tags` group** → that group's own color, fetched read-only from the backend
-6. **A plain tag matching a known Danbooru type** (from TAC's already-loaded tag list) → TAC's own colormap color for that type
-7. No match → left uncolored (rendered in the textarea's normal text color)
+The shade behind the text follows the weight the WebUI will use, nested brackets included: warm above 1, cool below 1, and stronger the further it is from 1. Weights and comments follow the rules of Forge Neo, including its **Emphasis Mode** and prompt comments settings. On reForge, a `/* */` comment only works at the start of a line.
 
-Nothing is colored twice — the first rule that matches wins, so a LoRA name that also happens to be a PAIO-grouped tag still gets the LoRA color, not the group color.
+## Tag colors
+
+For the text of each tag, the first rule that matches wins:
+
+1. **A tag in a group of the tag panel** (`group_tags`) takes the color of that group
+2. **An embedding name** takes the embedding color of the autocomplete
+3. **A tag in the loaded tag list** takes the color of its category in the TAC color map (`tac_colormap`)
+4. **A leading `@`** is looked up without the prefix (see below)
+5. No match: the normal text color
+
+The tag list is loaded the first time the autocomplete is used, so tags may stay uncolored until then.
 
 ### The leading `@` rule
 
-Anima checkpoints write artists as `@artist_name`, but a `@` is a convention, not proof — so the token is colored by the category it actually has in the loaded tag list, not by assuming Artist:
+Anima checkpoints write artists as `@artist_name`, but a `@` is a convention, not proof, so the tag is colored by the category it really has in the loaded tag list:
 
-1. The **full token** is looked up first, because a few real tags carry the `@` in the name itself — `@_@` is a general tag (35k posts), `@shun` and `@est@` are artists
+1. The **full name** is looked up first, because a few real tags carry the `@` in the name itself, such as `@_@`
 2. Then the name **without the prefix**, which is the normal `@artist` case
 3. A name in no loaded list is **left uncolored**
 
-So the artist color means "this is an artist in your tag list". `@_@` renders as the general tag it is, `@hatsune_miku` as a character, and a typo or an artist missing from your CSV gets no color rather than a misleading red. Set **Anima artist marker** to Off to skip the rule entirely and treat `@word` as an ordinary token.
+So the artist color means "this is an artist in your tag list". Set the option to Off to skip the lookup without the prefix.
 
-### Where the colors come from
+### Where the group colors come from
 
-- **PAIO colors**: the backend (`prompt_colorizer.py`) parses `group_tags/*.yaml` (same file PAIO's own "Suggested tag groups" feature reads, `custom.yaml` overriding `default.yaml`), extracts each group's declared color, and serves `{tag: [darkThemeColor, lightThemeColor]}` at `GET /prompt-studio-neo/paio-colors`. The frontend fetches this once on load. Light-theme colors are computed automatically — the backend darkens the raw color step by step until it reaches roughly 4.5:1 contrast against white (WCAG AA body-text threshold).
-- **Danbooru / embedding / LoRA colors**: nothing new — the colorizer reuses whatever is already configured in TAC's existing `tac_colormap` setting and CSS variables, so if you've customized those, the colorizer matches them automatically.
-- **Wildcard color**: the only color this feature adds on its own. Configurable in Settings as a JSON `[darkThemeColor, lightThemeColor]` pair (default `["#e6b422", "#8a6300"]`), since TAC has no native color for wildcards.
-
-### Theme detection
-
-There's no reliable "is this Forge in dark mode" flag, so the colorizer reads the actual computed background color of `<body>`/`<html>` and picks the dark- or light-theme half of each color pair based on luminance. This means it also works correctly with custom CSS themes, not just Forge's built-in light/dark toggle.
+The backend reads `group_tags/*.yaml`, the same files as the suggested tag groups of the panel (`custom.yaml` overrides `default.yaml`), and serves each tag with a pair of colors at `GET /prompt-studio-neo/paio-colors`. The color for the light theme is darkened until it reads well on white.
 
 ## Settings
 
 | Option | Default | Effect |
 |---|---|---|
-| `psn_colorizer_enabled` | Off | Master switch. Requires a UI reload after toggling. |
-| `psn_colorizer_anima_at` | Always | Resolve a leading `@` as Anima's artist marker, coloring the tag by its real category ([how](#the-leading--rule)). Set to Off to disable. |
-| `psn_colorizer_wildcard_color` | `["#e6b422", "#8a6300"]` | `[darkThemeColor, lightThemeColor]` JSON pair for `__wildcard__` tokens. |
+| Live Tag Colorizer (`psn_colorizer_enabled`) | Off | Turns the colors on or off |
+| Color the syntax (`psn_colorizer_syntax`) | On | Colors for everything in the table above |
+| Shade the text by its weight (`psn_colorizer_weights`) | On | The warm and cool shades |
+| Treat a leading @ as an artist (`psn_colorizer_anima_at`) | Always | [The leading `@` rule](#the-leading--rule) |
+| Wildcard color (`psn_colorizer_wildcard_color`) | `["#e6b422", "#8a6300"]` | A pair of colors, for the dark and the light theme |
+| Other colors (`psn_colorizer_colors`) | empty | Your own colors, see below |
+
+Changes show up as soon as you click **Apply settings**.
+
+### Other colors
+
+List only the ones you want to change. Each takes one color, or a pair for the dark and light themes:
+
+```json
+{
+  "keyword": "#ff5fa2",
+  "number": ["#ffab70", "#a84300"]
+}
+```
+
+Names: `bracket`, `number`, `edit`, `keyword`, `net`, `netname`, `wildcard`, `variant`, `comment`, `error`.
 
 ## Coverage
 
-Attaches to the four core prompt boxes: `txt2img_prompt`, `txt2img_neg_prompt`, `img2img_prompt`, `img2img_neg_prompt`. Third-party integrations (ADetailer, Tiled Diffusion, etc.) are not covered by Stage 1.
+Prompt and negative prompt of txt2img, img2img and Hires. fix. Prompt boxes of other extensions, such as ADetailer, are not covered.
 
-## Reliability details
+## With other extensions
 
-- **Tokenizer**: a regex-based scanner where `<…>` tokens can't contain another `<` or a newline — this specifically prevents an unpaired `<` earlier in the prompt (e.g. the `<3` emoticon, or a second LoRA tag still being typed) from swallowing a later, real `<lora:…>` tag. `<` and `>` are excluded from the "punctuation" character class too, so a weighted LoRA like `(<lora:x:1>:1.2)` still colorizes correctly.
-- **Watchdog**: a lightweight 500ms interval (only runs while the feature is enabled) re-attaches the overlay if Gradio replaces a textarea node or drops the backdrop element, and resyncs the rendered text if the textarea's value changed without a real `input` event — which happens when PAIO rewrites the prompt programmatically, or when the browser fills in a value via an autofill/undo path that skips events.
-- **Lazy Danbooru map**: the plain-tag → Danbooru-type lookup is rebuilt whenever TAC's `allTags` array grows, since TAC itself loads the full tag CSV lazily (only after the user's first autocomplete interaction), not at page load.
-- **Progressive reveal**: the real textarea's text is only hidden (`color: transparent`, `-webkit-text-fill-color: transparent`) after the overlay successfully attaches, so a failed attach never leaves the user staring at invisible text. `caret-color` is explicitly set to a visible color since it would otherwise inherit the transparent text color.
-
-## Design history
-
-This started as a much larger prototype (per-category color pickers sourced from a dedicated tag→category map, comma-gated "only color finished tags" timing, coverage extended to ADetailer/Tiled Diffusion) built and validated as a standalone Gradio mockup first. That version shipped once, then was fully rewritten as "Stage 1" — the current, much simpler data-driven design documented above, which reuses TAC's and PAIO's existing color data instead of maintaining its own category system. If you're looking at old design notes or screenshots that mention 15 individual color pickers or a "Body Parts" category, those describe the earlier version, not what's in the extension today.
+[Prompt Highlight](https://github.com/eduardoabreu81/sd-prompt-highlight) and [TagComplete Neo](https://github.com/eduardoabreu81/sd-webui-tagcomplete-neo) have the same colors. With more than one installed and turned on, only one colors the boxes, and its settings are the ones used, in this order: Prompt Highlight, Prompt Studio Neo, TagComplete Neo.

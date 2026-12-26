@@ -21,7 +21,7 @@ This wiki holds the **detailed** version of each feature — the README stays fo
 | [Translation](Feature-Translation) | Auto-translate, batch translation, offline mBART-50 |
 | [History & Favorites](Feature-History-Favorites) | Automatic history, favorites, export/import |
 | [Tag Autocompletion](Feature-Tag-Autocompletion) | Indexed search, frequency sorting, artist completion |
-| [Live Tag Colorizer](Feature-Live-Tag-Colorizer) | Read-only overlay coloring prompt text live by tag type |
+| [Live Tag Colorizer](Feature-Live-Tag-Colorizer) | Colors the prompt as you type: tags, LoRAs, weights, wildcards, prompt editing and comments |
 | [Extra Networks](Feature-Extra-Networks) | LoRA/LyCORIS/TI detection, trigger word injection |
 | [ChatGPT Integration](Feature-ChatGPT-Integration) | Generate prompts from plain language |
 | [Quality Presets](Feature-Quality-Presets) | Model-family detection, pin tags, Anima scaffold |
